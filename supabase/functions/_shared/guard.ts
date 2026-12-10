@@ -78,7 +78,7 @@ export function guardVideo(
 
 export function videoPromptText(v: VideoPrompt) {
   const beats = v.timeline
-    .map((b) => `${b.start}-${b.end}s: ${b.action} Camera: ${b.camera}. Mouth: ${b.mouth}.${b.line ? ` Says: "${b.line}"` : ""}`)
+    .map((b) => `${b.start}-${b.end}s: ${b.action} Camera: ${b.camera.replace(/[.\s]+$/, "")}. Mouth: ${b.mouth}.${b.line ? ` Says: "${b.line}"` : ""}`)
     .join("\n");
   return [
     v.references.join(" "),

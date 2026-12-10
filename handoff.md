@@ -27,7 +27,7 @@ Supabase Builder Day San Salvador, Dec 10 2026. Build started 17:49 CST; 90 minu
 
 ## Remaining (plan.md order)
 
-1. Deploy functions: `supabase functions deploy --remote --yes`.
+1. Functions are deployed. Redeploy: `supabase functions deploy write-prompts make-video --remote --yes --use-api` and `supabase functions deploy check-video --no-verify-jwt --remote --yes --use-api` (Kling's callback has no JWT).
 2. Turn off Confirm email (Dashboard → Auth → Providers → Email).
 3. Frontend: Home (Suno-style landing, public ad video in the background), sign in, brief → write prompts → save ad, ad page (sheet/screen upload, Copy for Kling, Generate, Upload take, make public), library (realtime), settings (Kling key).
 4. Deploy to Vercel (`vercel --prod`, add the two VITE_ env vars). Push to GitHub.
