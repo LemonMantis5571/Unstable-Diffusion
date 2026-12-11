@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
           aspect_ratio: ad.prompts?.format ?? "16:9",
           duration: dur,
           resolution: free ? "720p" : (resolution ?? "720p"),
-          audio: "off",
+          audio: "native",
         },
         options: { callback_url: callback, external_task_id: take.id },
       }),

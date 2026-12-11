@@ -21,7 +21,7 @@ Supabase Builder Day San Salvador, Dec 10 2026. Build started 17:49 CST; 90 minu
 ## Edge Functions
 
 - `write-prompts` POST Brief `{product, what, character, joke, language, seconds, format: "16:9"|"9:16"|"1:1", script?, reference?, noDialogue, hasScreen?}` → `{title, caption, sheet_prompt, dialogue[], video{...}, video_prompt, seconds, format}`. Guards in `_shared/guard.ts`.
-- `make-video` POST `{ad_id, seconds?, resolution?}` with the user's JWT → `{take_id, task_id}`. Uses Kling 3.0 Omni: `POST https://api-singapore.klingai.com/omni-video/kling-3.0-omni`, `Authorization: Bearer <user's api key>`, `contents: [{type:"prompt",text}, {type:"refer_image",url,id:"image_1"}, {type:"refer_image",url,id:"image_2"}]`, `settings: {aspect_ratio, duration, audio:"off"}`, `options.callback_url`.
+- `make-video` POST `{ad_id, seconds?, resolution?}` with the user's JWT → `{take_id, task_id}`. Uses Kling 3.0 Omni: `POST https://api-singapore.klingai.com/omni-video/kling-4.0`, `Authorization: Bearer <user's api key>`, `contents: [{type:"prompt",text}, {type:"refer_image",url,id:"image_1"}, {type:"refer_image",url,id:"image_2"}]`, `settings: {aspect_ratio, duration, audio:"native"}`, `options.callback_url`.
 - `check-video` POST `{take_id}` (user JWT) or Kling callback → polls `GET /tasks?task_ids=<id>`; status `succeeded` → download `outputs[type=video].url` to Storage, take `ready`.
 - Kling docs: https://kling.ai/document-api/llms.txt
 

@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const KLING_BASE = Deno.env.get("KLING_BASE_URL") ?? "https://api-singapore.klingai.com";
-export const KLING_CREATE_PATH = Deno.env.get("KLING_CREATE_PATH") ?? "/omni-video/kling-3.0-omni";
+export const KLING_CREATE_PATH = Deno.env.get("KLING_CREATE_PATH") ?? "/omni-video/kling-4.0";
 
 export function admin(): SupabaseClient {
   return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
