@@ -25,6 +25,15 @@ Supabase Builder Day San Salvador, Dec 10 2026. Build started 17:49 CST; 90 minu
 - `check-video` POST `{take_id}` (user JWT) or Kling callback → polls `GET /tasks?task_ids=<id>`; status `succeeded` → download `outputs[type=video].url` to Storage, take `ready`.
 - Kling docs: https://kling.ai/document-api/llms.txt
 
+## Done (18:05)
+
+- Live: https://unstable-diffusion-gamma.vercel.app (Vercel project `unstable-diffusion`, env vars set; `vercel --prod --yes` to redeploy). Repo pushed.
+- Confirm email is OFF. RLS smoke test passed (other users and anon can't see private ads; keys write-only).
+- Free first video: `make-video` uses secret `KLING_API_KEY` when the user has no key, 5 s/720p, capped by `FREE_VIDEO_LIMIT` (15) via `free_videos`. `assets.free` marks those takes; `check-video` uses the house key for them.
+- ElevenLabs: users save keys via `set_elevenlabs_key`; secret `ELEVENLABS_API_KEY` is set. No `make-voice` function yet.
+- `my_keys()` RPC → `{kling_last4, elevenlabs_last4, free_video_available}`.
+- Character: original "Vexa" sheet at `~/Imágenes/vexa-sheet.png` (don't use copyrighted characters).
+
 ## Remaining (plan.md order)
 
 1. Functions are deployed. Redeploy: `supabase functions deploy write-prompts make-video --remote --yes --use-api` and `supabase functions deploy check-video --no-verify-jwt --remote --yes --use-api` (Kling's callback has no JWT).
