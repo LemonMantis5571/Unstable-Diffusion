@@ -1,3 +1,4 @@
+import { Community } from "@/components/landing/Community";
 import { Hero } from "@/components/landing/Hero";
 import { LandingStyles } from "@/components/landing/LandingStyles";
 import { BringYourKeys, BuiltOnSupabase, Footer, Guards, Showcase } from "@/components/landing/Sections";
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero ad={ad} />
       <main>
         <Showcase ad={ad} />
+        <Community />
         <Guards />
         <BringYourKeys />
         <BuiltOnSupabase />

@@ -126,7 +126,7 @@ export default function AdPage() {
           <h1 className="mt-3 text-6xl leading-none">{ad.title}</h1>
         </div>
         <div className="flex items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5">
-          <span className="text-sm">Make public</span>
+          <span className="text-sm">Share to community</span>
           <Switch checked={ad.is_public} onCheckedChange={(v) => update({ is_public: v })} />
         </div>
       </div>
