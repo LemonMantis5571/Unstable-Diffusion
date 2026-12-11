@@ -1,7 +1,11 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const KLING_BASE = Deno.env.get("KLING_BASE_URL") ?? "https://api-singapore.klingai.com";
-export const KLING_CREATE_PATH = Deno.env.get("KLING_CREATE_PATH") ?? "/omni-video/kling-4.0";
+// Kling 4.0 for the owner's accounts (KLING_PRO_USER_IDS, comma-separated), 4.0 Flash for everyone else.
+export function klingCreatePath(userId: string) {
+  const pro = (Deno.env.get("KLING_PRO_USER_IDS") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return pro.includes(userId) ? "/omni-video/kling-4.0" : "/omni-video/kling-4.0-flash";
+}
 
 export function admin(): SupabaseClient {
   return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {

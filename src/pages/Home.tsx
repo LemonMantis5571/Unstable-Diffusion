@@ -1,5 +1,6 @@
 import { Hero } from "@/components/landing/Hero";
-import { BuiltOnSupabase, Footer, Guards, HowItWorks } from "@/components/landing/Sections";
+import { LandingStyles } from "@/components/landing/LandingStyles";
+import { BringYourKeys, BuiltOnSupabase, Footer, Guards, Showcase } from "@/components/landing/Sections";
 import { sans } from "@/components/landing/styles";
 import { useFeaturedAd } from "@/components/landing/useFeaturedAd";
 
@@ -8,13 +9,15 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen bg-[#101012] text-[#f7f4ef] antialiased selection:bg-[#fd429c]/40"
+      className="min-h-screen overflow-x-hidden bg-[#101012] text-[#f7f4ef] antialiased selection:bg-[#fd429c]/40"
       style={sans}
     >
+      <LandingStyles />
       <Hero ad={ad} />
       <main>
-        <HowItWorks />
+        <Showcase ad={ad} />
         <Guards />
+        <BringYourKeys />
         <BuiltOnSupabase />
       </main>
       <Footer />

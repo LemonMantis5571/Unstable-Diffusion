@@ -1,5 +1,5 @@
 import { cors, json } from "../_shared/http.ts";
-import { admin, kling, KLING_CREATE_PATH, klingKey, readTask, userFrom } from "../_shared/kling.ts";
+import { admin, kling, klingCreatePath, klingKey, readTask, userFrom } from "../_shared/kling.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
 
     const dur = free ? 5 : Math.min(15, Math.max(3, Math.round(Number(seconds ?? ad.prompts?.seconds ?? 5))));
     const callback = `${Deno.env.get("SUPABASE_URL")}/functions/v1/check-video?take_id=${take.id}`;
-    const created = await kling(key, KLING_CREATE_PATH, {
+    const created = await kling(key, klingCreatePath(user.id), {
       method: "POST",
       body: JSON.stringify({
         contents,
