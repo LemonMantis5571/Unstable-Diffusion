@@ -1,9 +1,36 @@
 import { createClient, type Session } from "@supabase/supabase-js"
 import { useEffect, useState } from "react"
 
+const REMEMBER_KEY = "ud-remember"
+
+/** "Keep me signed in": on (default) keeps the session in localStorage; off keeps it only for this browser session. */
+export function setRememberMe(on: boolean) {
+  try { localStorage.setItem(REMEMBER_KEY, on ? "1" : "0") } catch { /* private mode */ }
+}
+export function getRememberMe() {
+  try { return localStorage.getItem(REMEMBER_KEY) !== "0" } catch { return true }
+}
+
+const authStorage = {
+  getItem: (k: string) => {
+    try { return localStorage.getItem(k) ?? sessionStorage.getItem(k) } catch { return null }
+  },
+  setItem: (k: string, v: string) => {
+    try {
+      const [keep, drop] = getRememberMe() ? [localStorage, sessionStorage] : [sessionStorage, localStorage]
+      keep.setItem(k, v)
+      drop.removeItem(k)
+    } catch { /* storage unavailable */ }
+  },
+  removeItem: (k: string) => {
+    try { localStorage.removeItem(k); sessionStorage.removeItem(k) } catch { /* storage unavailable */ }
+  },
+}
+
 export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  { auth: { storage: authStorage, persistSession: true, autoRefreshToken: true } },
 )
 
 /** Current session. `loading` is true until the first auth check finishes. */
