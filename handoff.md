@@ -34,6 +34,12 @@ Supabase Builder Day San Salvador, Dec 10 2026. Build started 17:49 CST; 90 minu
 - `my_keys()` RPC → `{kling_last4, elevenlabs_last4, free_video_available}`.
 - Character: original "Vexa" sheet at `~/Imágenes/vexa-sheet.png` (don't use copyrighted characters).
 
+## Done (18:15)
+
+- Kling models: owner IDs in secret `KLING_PRO_USER_IDS` → `/omni-video/kling-4.0`; everyone else → `/omni-video/kling-4.0-flash`. The API resource pack only covers Kling 4.0 / 4.0 Flash (check with `GET /account/costs`).
+- Showcase account `showcase@unstable-diffusion.dev` (password in the scratchpad file `showcase-login.txt`; ask the user). Its ad "Vexa builds on Supabase" is public with a ready Kling 4.0 take; the home page plays it.
+- Perf: WebP images, video poster `/showcase/vexa-poster.webp`, lazy-loaded app pages. Main bundle ~177 kB gzip.
+
 ## Remaining (plan.md order)
 
 1. Functions are deployed. Redeploy: `supabase functions deploy write-prompts make-video --remote --yes --use-api` and `supabase functions deploy check-video --no-verify-jwt --remote --yes --use-api` (Kling's callback has no JWT).
