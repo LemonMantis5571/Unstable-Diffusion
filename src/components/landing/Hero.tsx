@@ -34,7 +34,7 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
       {!showVideo && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-30 overflow-hidden">
           <img
-            src="/showcase/vexa-sheet.png"
+            src="/showcase/vexa-sheet-768.webp"
             alt=""
             className="ud-kenburns absolute inset-0 h-full w-full object-cover object-[78%_20%] opacity-60 sm:object-[85%_25%]"
             style={{ filter: "blur(3px) brightness(0.42) saturate(0.9) contrast(1.1)" }}
@@ -50,6 +50,7 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
           loop
           playsInline
           preload="auto"
+          poster="/showcase/vexa-poster.webp"
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
           onError={() => setVideoFailed(true)}

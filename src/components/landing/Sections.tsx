@@ -108,7 +108,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-white/10 bg-[#252529]">
               <img
-                src="/showcase/vexa-sheet.png"
+                src="/showcase/vexa-sheet.webp" decoding="async"
                 alt="Character sheet for Vexa: front, side and back views plus four facial expressions."
                 loading="lazy"
                 className="h-full w-full object-cover"
@@ -142,7 +142,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
               ) : (
                 <>
                   <img
-                    src="/showcase/vexa-sheet.png"
+                    src="/showcase/vexa-sheet.webp" decoding="async"
                     alt=""
                     loading="lazy"
                     className="h-full w-full scale-[1.6] object-cover object-[88%_18%]"
