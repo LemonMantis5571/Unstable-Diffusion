@@ -24,7 +24,7 @@ Deno.serve(async (req) => {
   if (take.status !== "pending") return json({ status: take.status, path: take.path, error: take.error });
   if (!take.kling_task_id) return json({ status: "pending" });
 
-  const key = await klingKey(db, take.user_id);
+  const key = take.free ? Deno.env.get("KLING_API_KEY") ?? null : await klingKey(db, take.user_id);
   if (!key) return json({ status: "pending" });
 
   try {

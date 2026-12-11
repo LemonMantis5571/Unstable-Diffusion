@@ -33,11 +33,16 @@ export default function AdPage() {
     setUrls(await signedUrls(list.filter((a) => a.path && a.status === "ready").map((a) => a.path!)))
   }, [id])
 
+  const [freeLeft, setFreeLeft] = useState(false)
   useEffect(() => { load() }, [load])
   useEffect(() => { if (ad) setCaption(ad.caption ?? "") }, [ad?.id, ad?.caption]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    supabase.rpc("kling_key_last4").then(({ data }) => setLast4((data as string | null) ?? null))
-  }, [])
+    supabase.rpc("my_keys").then(({ data }) => {
+      const k = (data ?? {}) as { kling_last4?: string | null; free_video_available?: boolean }
+      setLast4(k.kling_last4 ?? null)
+      setFreeLeft(!!k.free_video_available)
+    })
+  }, [assets.length])
   useRealtimeRefetch(load)
 
   const takes = assets.filter((a) => a.kind === "take")
@@ -98,7 +103,8 @@ export default function AdPage() {
     setGenerating(false)
     if (error) return toast.error(await functionError(error))
     if (data?.error) return toast.error(String(data.error))
-    toast.success("Kling is making your video. This takes a few minutes.")
+    toast.success(data?.free ? "Your free video is rendering. This takes a few minutes." : "Kling is making your video. This takes a few minutes.")
+    if (data?.free) setFreeLeft(false)
     load()
   }
 
@@ -160,13 +166,18 @@ export default function AdPage() {
               className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
               Open Kling <ExternalLink className="size-3.5" />
             </a>
-            <Button onClick={generate} disabled={!last4 || generating || !!pendingIds}>
+            <Button onClick={generate} disabled={(!last4 && !freeLeft) || generating || !!pendingIds}>
               {generating || pendingIds ? <Loader2 className="animate-spin" /> : <Wand2 />}
-              {pendingIds ? "Generating…" : "Generate with Kling"}
+              {pendingIds ? "Generating…" : !last4 && freeLeft ? "Generate free video" : "Generate with Kling"}
             </Button>
           </div>
         </div>
-        {last4 === null && (
+        {last4 === null && freeLeft && (
+          <p className="text-sm text-muted-foreground">
+            Your first video is on us (5 s, 720p). After that, add your Kling API key in <Link to="/settings" className="text-pink hover:underline">Settings</Link>.
+          </p>
+        )}
+        {last4 === null && !freeLeft && (
           <p className="text-sm text-muted-foreground">
             Add your Kling API key in <Link to="/settings" className="text-pink hover:underline">Settings</Link> to generate here.
             Or copy the prompt into Kling and upload the take.

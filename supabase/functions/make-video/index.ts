@@ -7,6 +7,7 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "Sign in first." }, 401);
   const db = admin();
   let takeId: string | null = null;
+  let freeClaimed = false;
   try {
     const { ad_id, seconds, resolution } = await req.json();
     const { data: ad } = await db.from("ads").select("*").eq("id", ad_id).eq("user_id", user.id).maybeSingle();
@@ -14,8 +15,24 @@ Deno.serve(async (req) => {
     const prompt: string | undefined = ad.prompts?.video_prompt;
     if (!prompt) return json({ error: "Write the prompts first." }, 400);
 
-    const key = await klingKey(db, user.id);
-    if (!key) return json({ error: "Add your Kling API key in Settings first." }, 400);
+    // The user's own key first; otherwise their one free video on the house key.
+    let key = await klingKey(db, user.id);
+    let free = false;
+    if (!key) {
+      const house = Deno.env.get("KLING_API_KEY");
+      const limit = Number(Deno.env.get("FREE_VIDEO_LIMIT") ?? "15");
+      const { count } = await db.from("free_videos").select("user_id", { count: "exact", head: true });
+      if (!house || (count ?? 0) >= limit) {
+        return json({ error: "Free videos are used up. Add your Kling API key in Settings." }, 402);
+      }
+      const { error: claimErr } = await db.from("free_videos").insert({ user_id: user.id });
+      if (claimErr) {
+        return json({ error: "You've used your free video. Add your Kling API key in Settings." }, 402);
+      }
+      key = house;
+      free = true;
+      freeClaimed = true;
+    }
 
     const { data: assets } = await db.from("assets").select("*").eq("ad_id", ad_id)
       .in("kind", ["sheet", "screen"]).eq("status", "ready").order("created_at", { ascending: false });
@@ -31,14 +48,15 @@ Deno.serve(async (req) => {
 
     // Reserve the one pending slot before spending the user's credits.
     const { data: take, error: insErr } = await db.from("assets").insert({
-      ad_id, user_id: user.id, kind: "take", status: "pending",
+      ad_id, user_id: user.id, kind: "take", status: "pending", free,
     }).select().single();
     if (insErr) {
+      if (free) await db.from("free_videos").delete().eq("user_id", user.id);
       return json({ error: insErr.code === "23505" ? "You already have a video rendering. Wait for it to finish." : insErr.message }, 409);
     }
     takeId = take.id;
 
-    const dur = Math.min(15, Math.max(3, Math.round(Number(seconds ?? ad.prompts?.seconds ?? 5))));
+    const dur = free ? 5 : Math.min(15, Math.max(3, Math.round(Number(seconds ?? ad.prompts?.seconds ?? 5))));
     const callback = `${Deno.env.get("SUPABASE_URL")}/functions/v1/check-video?take_id=${take.id}`;
     const created = await kling(key, KLING_CREATE_PATH, {
       method: "POST",
@@ -47,7 +65,7 @@ Deno.serve(async (req) => {
         settings: {
           aspect_ratio: ad.prompts?.format ?? "16:9",
           duration: dur,
-          resolution: resolution ?? "720p",
+          resolution: free ? "720p" : (resolution ?? "720p"),
           audio: "off",
         },
         options: { callback_url: callback, external_task_id: take.id },
@@ -56,10 +74,13 @@ Deno.serve(async (req) => {
     const task = readTask(created.data ?? created);
     if (!task.id) throw new Error("Kling did not return a task id.");
     await db.from("assets").update({ kling_task_id: task.id }).eq("id", take.id);
-    return json({ take_id: take.id, task_id: task.id });
+    if (free) await db.from("free_videos").update({ take_id: take.id }).eq("user_id", user.id);
+    return json({ take_id: take.id, task_id: task.id, free });
   } catch (e) {
     const msg = String((e as Error).message ?? e);
     if (takeId) await db.from("assets").update({ status: "failed", error: msg }).eq("id", takeId);
+    // A failed start doesn't burn the free video.
+    if (freeClaimed) await db.from("free_videos").delete().eq("user_id", user.id);
     return json({ error: msg }, 502);
   }
 });
