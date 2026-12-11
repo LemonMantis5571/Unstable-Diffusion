@@ -13,30 +13,44 @@ const links = [
 export function TopNav() {
   const navigate = useNavigate()
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-6">
-        <Link to="/" className="font-heading text-2xl tracking-tight">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-6">
+        <Link
+          to="/"
+          className="font-display order-1 flex h-16 items-center whitespace-nowrap text-[22px] uppercase leading-none sm:h-[72px] sm:text-[24px]"
+        >
           Unstable Diffusion
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav
+          aria-label="App"
+          className="order-3 -mx-2 flex w-full items-center gap-1 pb-3 sm:order-2 sm:mx-0 sm:w-auto sm:pb-0"
+        >
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               className={({ isActive }) =>
                 cn(
-                  "rounded-full px-4 py-1.5 text-sm transition-colors",
-                  isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground",
+                  "inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[15px] font-medium leading-5 transition-colors sm:text-base",
+                  isActive
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
                 )
               }
             >
-              {l.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && <span aria-hidden className="size-1.5 rounded-full bg-rec" />}
+                  {l.label}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="order-2 ml-auto sm:order-3">
           <Button
-            variant="ghost"
+            variant="secondary"
+            className="h-10 border-border px-4 text-[15px]"
             onClick={async () => {
               await supabase.auth.signOut()
               navigate("/")

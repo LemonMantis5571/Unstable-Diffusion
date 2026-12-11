@@ -35,20 +35,19 @@ export default function Login() {
 
   return (
     <div className="relative grid min-h-svh place-items-center overflow-hidden px-6">
-      <div className="pointer-events-none absolute -top-40 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#fd429c33,transparent_60%)] blur-2xl" />
       <div className="relative w-full max-w-sm">
-        <Link to="/" className="mb-10 block text-center font-heading text-3xl">
+        <Link to="/" className="font-display mb-10 block text-center text-[32px] uppercase">
           Unstable Diffusion
         </Link>
-        <div className="rounded-3xl border border-border bg-card p-8">
-          <div className="mb-8 grid grid-cols-2 rounded-full bg-secondary p-1">
+        <div className="rounded-xl border border-border bg-card p-8">
+          <div className="mb-8 grid grid-cols-2 rounded-lg bg-secondary p-1">
             {(["in", "up"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
                 className={cn(
-                  "rounded-full py-2 text-sm font-medium transition-colors",
+                  "rounded-md py-2 text-sm font-medium transition-colors",
                   mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >

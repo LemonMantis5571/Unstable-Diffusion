@@ -24,12 +24,12 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 
 export function PromptBlock({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-xl border border-border bg-card p-5">
       <div className="mb-3 flex items-center justify-between gap-4">
-        <h3 className="font-sans text-sm font-medium tracking-normal text-muted-foreground">{title}</h3>
+        <h3 className="font-sans text-sm font-medium tracking-normal [font-stretch:100%] text-muted-foreground">{title}</h3>
         <CopyButton text={text} />
       </div>
-      <pre className="max-h-80 overflow-auto font-sans text-sm leading-relaxed whitespace-pre-wrap text-foreground">
+      <pre className="max-h-80 overflow-auto font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-foreground">
         {text}
       </pre>
     </div>

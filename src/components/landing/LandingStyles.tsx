@@ -29,25 +29,21 @@ export function LandingStyles() {
       .ud-glitch::before, .ud-glitch::after {
         content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
       }
-      .ud-glitch::before { color: #fd429c; }
-      .ud-glitch::after { color: #3ee8ff; }
+      .ud-glitch::before, .ud-glitch::after { color: var(--paper); }
       .ud-glitch:hover, .ud-glitch:focus-visible { animation: ud-jitter 0.25s steps(2) infinite; }
-      .ud-glitch:hover::before, .ud-glitch:focus-visible::before { opacity: 0.85; mix-blend-mode: screen; animation: ud-glitch-a 0.6s steps(6) infinite; }
-      .ud-glitch:hover::after, .ud-glitch:focus-visible::after { opacity: 0.85; mix-blend-mode: screen; animation: ud-glitch-b 0.5s steps(5) infinite; }
+      .ud-glitch:hover::before, .ud-glitch:focus-visible::before { opacity: 0.35; animation: ud-glitch-a 0.6s steps(6) infinite; }
+      .ud-glitch:hover::after, .ud-glitch:focus-visible::after { opacity: 0.2; animation: ud-glitch-b 0.5s steps(5) infinite; }
 
       .ud-scanlines {
-        background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px);
+        background-image: repeating-linear-gradient(0deg, oklch(1 0 0 / 0.025) 0px, oklch(1 0 0 / 0.025) 1px, transparent 1px, transparent 3px);
       }
-      .ud-shimmer-text {
-        background: linear-gradient(90deg, #a3a3a3 0%, #a3a3a3 35%, #fd429c 50%, #a3a3a3 65%, #a3a3a3 100%);
-        background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-        animation: ud-shimmer 1.4s linear infinite;
-      }
+      @keyframes ud-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      .ud-shimmer-text { color: var(--paper-dim); animation: ud-pulse 1.4s ease-in-out infinite; }
       .ud-shimmer-bar {
-        background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(253,66,156,0.25) 50%, rgba(255,255,255,0.04) 100%);
+        background: linear-gradient(90deg, oklch(1 0 0 / 0.04) 0%, oklch(1 0 0 / 0.12) 50%, oklch(1 0 0 / 0.04) 100%);
         background-size: 200% 100%; animation: ud-shimmer 1.4s linear infinite;
       }
-      .ud-caret { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.15em; background: #fd429c; margin-left: 1px; animation: ud-caret 1s steps(1) infinite; }
+      .ud-caret { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.15em; background: var(--rec); margin-left: 1px; animation: ud-caret 1s steps(1) infinite; }
       .ud-kenburns { animation: ud-kenburns 28s ease-in-out infinite alternate; transform-origin: 70% 35%; }
 
       @media (prefers-reduced-motion: reduce) {

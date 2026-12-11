@@ -12,5 +12,5 @@ export function Field({ label, hint, htmlFor, children }: {
   )
 }
 
-export const inputClass = "h-11 rounded-xl bg-[#1c1c1f] px-3.5"
-export const textareaClass = "min-h-24 rounded-xl bg-[#1c1c1f] px-3.5 py-3"
+export const inputClass = "h-11 rounded-xl bg-background px-3.5"
+export const textareaClass = "min-h-24 rounded-xl bg-background px-3.5 py-3"

@@ -9,7 +9,7 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen overflow-x-hidden bg-[#101012] text-[#f7f4ef] antialiased selection:bg-[#fd429c]/40"
+      className="min-h-screen overflow-x-hidden bg-background text-foreground antialiased selection:bg-rec/40"
       style={sans}
     >
       <LandingStyles />

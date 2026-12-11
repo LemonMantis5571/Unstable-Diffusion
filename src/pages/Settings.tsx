@@ -36,10 +36,10 @@ function KeyCard(props: {
   }
 
   return (
-    <div className="space-y-6 rounded-3xl border border-border bg-card p-7">
+    <div className="space-y-6 rounded-xl border border-border bg-card p-7">
       <div className="flex items-center gap-3">
         {props.icon}
-        <h2 className="font-sans text-lg font-medium tracking-normal">{props.title}</h2>
+        <h2 className="font-sans text-lg font-semibold tracking-normal [font-stretch:100%]">{props.title}</h2>
       </div>
       {props.last4 === undefined ? (
         <Loader2 className="size-4 animate-spin text-muted-foreground" />
@@ -86,19 +86,19 @@ export default function Settings() {
       </div>
 
       {keys && (
-        <div className="flex items-center gap-3 rounded-3xl border border-border bg-card px-7 py-5 text-sm">
-          <Gift className="size-5 text-pink" />
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-7 py-5 text-sm">
+          <Gift className="size-5 text-rec" />
           {keys.free_video_available
             ? "You have 1 free video (5 s, 720p). Generate it from any ad."
             : "Your free video is used. Add your Kling key to keep generating."}
         </div>
       )}
 
-      <KeyCard title="Kling API key" icon={<KeyRound className="size-5 text-pink" />}
+      <KeyCard title="Kling API key" icon={<KeyRound className="size-5 text-rec" />}
         last4={keys === undefined ? undefined : keys.kling_last4} placeholder="Paste your Kling API key"
         setFn="set_kling_key" deleteFn="delete_kling_key" onChange={refresh} />
 
-      <KeyCard title="ElevenLabs API key" icon={<Mic className="size-5 text-pink" />}
+      <KeyCard title="ElevenLabs API key" icon={<Mic className="size-5 text-rec" />}
         last4={keys === undefined ? undefined : keys.elevenlabs_last4} placeholder="Paste your ElevenLabs API key"
         setFn="set_elevenlabs_key" deleteFn="delete_elevenlabs_key" onChange={refresh} />
     </div>

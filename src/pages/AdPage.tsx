@@ -69,7 +69,7 @@ export default function AdPage() {
     return (
       <div className="py-20 text-center">
         <h1 className="text-5xl">Ad not found</h1>
-        <Link to="/library" className="mt-4 inline-block text-pink hover:underline">Back to library</Link>
+        <Link to="/library" className="mt-4 inline-block text-rec hover:underline">Back to library</Link>
       </div>
     )
   }
@@ -131,10 +131,10 @@ export default function AdPage() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <label htmlFor="caption" className="text-sm text-muted-foreground">Caption</label>
         <div className="mt-2 flex gap-3">
-          <Input id="caption" className="h-11 rounded-xl bg-[#1c1c1f] px-3.5" value={caption}
+          <Input id="caption" className="h-11 rounded-xl bg-background px-3.5" value={caption}
             onChange={(e) => setCaption(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") update({ caption }) }} />
           <Button size="lg" variant="outline" disabled={caption === (ad.caption ?? "")} onClick={() => update({ caption })}>
@@ -174,12 +174,12 @@ export default function AdPage() {
         </div>
         {last4 === null && freeLeft && (
           <p className="text-sm text-muted-foreground">
-            Your first video is on us (5 s, 720p). After that, add your Kling API key in <Link to="/settings" className="text-pink hover:underline">Settings</Link>.
+            Your first video is on us (5 s, 720p). After that, add your Kling API key in <Link to="/settings" className="text-rec hover:underline">Settings</Link>.
           </p>
         )}
         {last4 === null && !freeLeft && (
           <p className="text-sm text-muted-foreground">
-            Add your Kling API key in <Link to="/settings" className="text-pink hover:underline">Settings</Link> to generate here.
+            Add your Kling API key in <Link to="/settings" className="text-rec hover:underline">Settings</Link> to generate here.
             Or copy the prompt into Kling and upload the take.
           </p>
         )}
@@ -188,13 +188,13 @@ export default function AdPage() {
         )}
 
         {takes.length === 0 ? (
-          <div className="grid min-h-48 place-items-center rounded-3xl border border-dashed border-border text-muted-foreground">
+          <div className="grid min-h-48 place-items-center rounded-xl border border-dashed border-border text-muted-foreground">
             <div className="flex items-center gap-2"><Film className="size-4" /> No takes yet.</div>
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2">
             {takes.map((t) => (
-              <div key={t.id} className="overflow-hidden rounded-3xl border border-border bg-card">
+              <div key={t.id} className="overflow-hidden rounded-xl border border-border bg-card">
                 <div className="aspect-video bg-black">
                   {t.status === "ready" && t.path && urls[t.path] ? (
                     <video src={urls[t.path]} controls playsInline preload="metadata" className="size-full object-contain" />
@@ -203,7 +203,7 @@ export default function AdPage() {
                       {t.status === "pending" ? (
                         <div><Loader2 className="mx-auto mb-2 animate-spin" />Kling is rendering. Checking every 10 s.</div>
                       ) : t.status === "failed" ? (
-                        <span className="text-[#ff7a7f]">{t.error ?? "Generation failed"}</span>
+                        <span className="text-destructive">{t.error ?? "Generation failed"}</span>
                       ) : <Film />}
                     </div>
                   )}
@@ -215,7 +215,7 @@ export default function AdPage() {
                   </span>
                 </div>
                 {t.status === "failed" && t.error && t.path && (
-                  <p className="px-5 pb-4 text-xs text-[#ff7a7f]">{t.error}</p>
+                  <p className="px-5 pb-4 text-xs text-destructive">{t.error}</p>
                 )}
               </div>
             ))}
@@ -255,8 +255,8 @@ function RefCard({ title, asset, url, busy, onFile }: {
   title: string; asset?: Asset; url?: string; busy: boolean; onFile: (f: File) => void
 }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-border bg-card">
-      <div className="grid aspect-video place-items-center bg-[#1c1c1f]">
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="grid aspect-video place-items-center bg-background">
         {url ? <img src={url} alt={title} className="size-full object-contain" />
           : <ImageUp className="size-6 text-muted-foreground" />}
       </div>

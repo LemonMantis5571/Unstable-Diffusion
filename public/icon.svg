@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Unstable Diffusion</title>
+  <rect width="512" height="512" rx="112" fill="#1c1a18"/>
+  <!-- condensed U -->
+  <path d="M132 104h64v196c0 38 22 60 60 60s60-22 60-60V104h64v200c0 74-50 120-124 120S132 378 132 304z" fill="#f3efe6"/>
+  <!-- unstable REC dot: two ghost offsets + the live dot -->
+  <circle cx="370" cy="132" r="46" fill="#f05a2a" opacity=".22" transform="translate(-14 6)"/>
+  <circle cx="370" cy="132" r="46" fill="#f05a2a" opacity=".42" transform="translate(9 -5)"/>
+  <circle cx="370" cy="132" r="46" fill="#f05a2a"/>
+</svg>

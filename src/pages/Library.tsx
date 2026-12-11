@@ -51,17 +51,17 @@ export default function Library() {
       {rows === null ? (
         <div className="grid min-h-60 place-items-center text-muted-foreground"><Loader2 className="animate-spin" /></div>
       ) : rows.length === 0 ? (
-        <div className="grid min-h-60 place-items-center rounded-3xl border border-dashed border-border text-center text-muted-foreground">
+        <div className="grid min-h-60 place-items-center rounded-xl border border-dashed border-border text-center text-muted-foreground">
           <div>
             <p>No ads yet.</p>
-            <Link to="/studio" className="mt-3 inline-block text-pink hover:underline">Write your first one</Link>
+            <Link to="/studio" className="mt-3 inline-block text-rec hover:underline">Write your first one</Link>
           </div>
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map(({ ad, take, url }) => (
             <Link key={ad.id} to={`/ads/${ad.id}`}
-              className="group overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-[#4a4a4e]">
+              className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-muted-foreground/50">
               <div className="relative aspect-video bg-black">
                 {url ? (
                   <video src={url} muted loop playsInline preload="metadata" className="size-full object-cover"

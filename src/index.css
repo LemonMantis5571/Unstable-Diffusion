@@ -5,11 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: 'Instrument Serif', Georgia, serif;
-    --font-serif: 'Instrument Serif', Georgia, serif;
-    --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
-    --color-pink: #fd429c;
-    --color-surface: #252529;
+    --font-heading: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --color-rec: var(--rec);
+    --color-rec-foreground: var(--rec-foreground);
+    --color-success: var(--success);
+    --color-surface: var(--surface-2);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,91 +52,97 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* "Render slate" palette. One accent: the REC tally light. */
 :root {
     color-scheme: dark;
-    --background: #101012;
-    --foreground: #f7f4ef;
-    --card: #19191b;
-    --card-foreground: #f7f4ef;
-    --popover: #19191b;
-    --popover-foreground: #f7f4ef;
-    --primary: #f7f4ef;
-    --primary-foreground: #101012;
-    --secondary: #252529;
-    --secondary-foreground: #f7f4ef;
-    --muted: #252529;
-    --muted-foreground: #a3a3a3;
-    --accent: #fd429c;
-    --accent-foreground: #101012;
-    --destructive: #ff5a5f;
-    --border: #303032;
-    --input: #333335;
-    --ring: #fd9fcb;
-    --chart-1: #fd429c;
-    --chart-2: #e66121;
-    --chart-3: #02d95c;
-    --chart-4: #eaf5f5;
-    --chart-5: #e64468;
-    --radius: 0.875rem;
-    --sidebar: #19191b;
-    --sidebar-foreground: #f7f4ef;
-    --sidebar-primary: #f7f4ef;
-    --sidebar-primary-foreground: #101012;
-    --sidebar-accent: #252529;
-    --sidebar-accent-foreground: #f7f4ef;
-    --sidebar-border: #303032;
-    --sidebar-ring: #fd9fcb;
-}
+    --canvas: oklch(0.16 0.006 60);
+    --surface-1: oklch(0.20 0.006 60);
+    --surface-2: oklch(0.24 0.006 60);
+    --line: oklch(0.30 0.006 60);
+    --paper: oklch(0.95 0.01 85);
+    --paper-dim: oklch(0.74 0.01 80);
+    --rec: oklch(0.68 0.19 35);
+    --rec-foreground: oklch(0.16 0.006 60);
+    --success: oklch(0.78 0.14 155);
 
-.dark {
-    --background: #101012;
-    --foreground: #f7f4ef;
-    --card: #19191b;
-    --card-foreground: #f7f4ef;
-    --popover: #19191b;
-    --popover-foreground: #f7f4ef;
-    --primary: #f7f4ef;
-    --primary-foreground: #101012;
-    --secondary: #252529;
-    --secondary-foreground: #f7f4ef;
-    --muted: #252529;
-    --muted-foreground: #a3a3a3;
-    --accent: #fd429c;
-    --accent-foreground: #101012;
-    --destructive: #ff5a5f;
-    --border: #303032;
-    --input: #333335;
-    --ring: #fd9fcb;
-    --chart-1: #fd429c;
-    --chart-2: #e66121;
-    --chart-3: #02d95c;
-    --chart-4: #eaf5f5;
-    --chart-5: #e64468;
-    --radius: 0.875rem;
-    --sidebar: #19191b;
-    --sidebar-foreground: #f7f4ef;
-    --sidebar-primary: #f7f4ef;
-    --sidebar-primary-foreground: #101012;
-    --sidebar-accent: #252529;
-    --sidebar-accent-foreground: #f7f4ef;
-    --sidebar-border: #303032;
-    --sidebar-ring: #fd9fcb;
+    --background: var(--canvas);
+    --foreground: var(--paper);
+    --card: var(--surface-1);
+    --card-foreground: var(--paper);
+    --popover: var(--surface-1);
+    --popover-foreground: var(--paper);
+    --primary: var(--rec);
+    --primary-foreground: var(--rec-foreground);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--paper);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--paper-dim);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--paper);
+    --destructive: oklch(0.65 0.21 25);
+    --border: var(--line);
+    --input: oklch(0.32 0.006 60);
+    --ring: var(--rec);
+    --chart-1: var(--rec);
+    --chart-2: var(--paper-dim);
+    --chart-3: var(--success);
+    --chart-4: var(--paper);
+    --chart-5: oklch(0.55 0.01 80);
+    --radius: 0.625rem;
+    --sidebar: var(--surface-1);
+    --sidebar-foreground: var(--paper);
+    --sidebar-primary: var(--rec);
+    --sidebar-primary-foreground: var(--rec-foreground);
+    --sidebar-accent: var(--surface-2);
+    --sidebar-accent-foreground: var(--paper);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--rec);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+    font-optical-sizing: auto;
+    scrollbar-color: var(--line) var(--canvas);
+  }
   body {
-    @apply antialiased;
-    }
+    @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    caret-color: var(--rec);
+  }
+  ::selection {
+    background: oklch(0.68 0.19 35 / 0.35);
+    color: var(--paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--rec);
+    outline-offset: 2px;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
   h1, h2, h3 {
-    @apply font-heading font-normal tracking-tight;
-    }
+    @apply font-heading;
+    font-weight: 700;
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--canvas); }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; border: 2px solid var(--canvas); }
+}
+
+/* Display type: condensed, heavy Archivo. */
+@utility font-display {
+  font-family: var(--font-heading);
+  font-stretch: 68%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
 }

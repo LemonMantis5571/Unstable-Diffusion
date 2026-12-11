@@ -66,7 +66,7 @@ export default function Studio() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-        <form onSubmit={write} className="space-y-6 rounded-3xl border border-border bg-card p-7">
+        <form onSubmit={write} className="space-y-6 rounded-xl border border-border bg-card p-7">
           <Field label="Product" htmlFor="product">
             <Input id="product" required className={inputClass} placeholder="Bluebird Bank app"
               value={brief.product} onChange={(e) => set("product", e.target.value)} />
@@ -130,22 +130,22 @@ export default function Studio() {
 
         <div className="space-y-5">
           {writing && (
-            <div className="grid min-h-80 place-items-center rounded-3xl border border-dashed border-border p-10 text-center">
+            <div className="grid min-h-80 place-items-center rounded-xl border border-dashed border-border p-10 text-center">
               <div>
-                <Loader2 className="mx-auto size-6 animate-spin text-pink" />
-                <p className="mt-4 font-heading text-3xl">Writing your ad</p>
+                <Loader2 className="mx-auto size-6 animate-spin text-rec" />
+                <p className="font-display mt-4 text-3xl uppercase">Writing your ad</p>
                 <p className="mt-2 text-sm text-muted-foreground">This takes about 20 seconds.</p>
               </div>
             </div>
           )}
           {!writing && !prompts && (
-            <div className="grid min-h-80 place-items-center rounded-3xl border border-dashed border-border p-10 text-center text-muted-foreground">
+            <div className="grid min-h-80 place-items-center rounded-xl border border-dashed border-border p-10 text-center text-muted-foreground">
               Your prompts will show up here.
             </div>
           )}
           {prompts && (
             <>
-              <div className="rounded-3xl border border-border bg-card p-7">
+              <div className="rounded-xl border border-border bg-card p-7">
                 <div className="flex items-start justify-between gap-4">
                   <h2 className="text-4xl leading-tight">{prompts.title}</h2>
                   <CopyButton text={prompts.title} />

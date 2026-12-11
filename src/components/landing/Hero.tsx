@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { Aura } from "./Aura";
 import { GlitchText } from "./LandingStyles";
 import { PromptCard } from "./PromptCard";
-import { mono, pillGhost, pillPrimary, serif } from "./styles";
+import { display, pillGhost, pillPrimary } from "./styles";
 import type { FeaturedAd } from "./useFeaturedAd";
 
 const COMING_UP = "Vexa builds on Supabase — rendering live at Supabase Builder Day";
@@ -14,8 +13,8 @@ export function Wordmark({ size = "md" }: { size?: "sm" | "md" }) {
     <Link
       to="/"
       aria-label="Unstable Diffusion, home"
-      className={`text-[#f7f4ef] outline-none ${size === "sm" ? "text-[18px]" : "text-[22px] sm:text-[26px]"}`}
-      style={serif}
+      className={`whitespace-nowrap uppercase leading-none tracking-[-0.01em] text-foreground outline-none ${size === "sm" ? "text-[17px]" : "text-[20px] sm:text-[24px]"}`}
+      style={display}
     >
       <GlitchText text="Unstable Diffusion" />
     </Link>
@@ -29,7 +28,7 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
   const showVideo = hasVideo && videoReady;
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#101012]">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-background">
       {/* --- background stack --- */}
       {!showVideo && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-30 overflow-hidden">
@@ -59,26 +58,25 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
           }`}
         />
       )}
-      <Aura animated={!showVideo} intensity={showVideo ? 0.3 : 0.7} className="-z-20 mix-blend-screen" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background: showVideo
-            ? "linear-gradient(180deg, rgba(16,16,18,0.75) 0%, rgba(16,16,18,0.2) 30%, rgba(16,16,18,0.35) 65%, #101012 100%), linear-gradient(90deg, rgba(16,16,18,0.7) 0%, transparent 60%)"
-            : "linear-gradient(180deg, rgba(16,16,18,0.7) 0%, rgba(16,16,18,0.25) 35%, rgba(16,16,18,0.45) 70%, #101012 100%), linear-gradient(90deg, rgba(16,16,18,0.85) 0%, rgba(16,16,18,0.2) 70%)",
+            ? "linear-gradient(180deg, oklch(0.16 0.006 60 / 0.7) 0%, oklch(0.16 0.006 60 / 0.3) 35%, oklch(0.16 0.006 60 / 0.45) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.16 0.006 60 / 0.75) 0%, transparent 65%)"
+            : "linear-gradient(180deg, oklch(0.16 0.006 60 / 0.7) 0%, oklch(0.16 0.006 60 / 0.35) 35%, oklch(0.16 0.006 60 / 0.55) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.16 0.006 60 / 0.85) 0%, oklch(0.16 0.006 60 / 0.3) 70%)",
         }}
       />
-      <div aria-hidden className="ud-scanlines pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <div aria-hidden className="ud-scanlines pointer-events-none absolute inset-0 -z-10 opacity-50" />
 
       {/* --- top bar --- */}
       <header className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-3 px-5">
         <Wordmark />
         <nav className="flex items-center gap-1 sm:gap-2">
-          <Link to="/login" className={`${pillGhost} h-10 border-transparent px-3 text-[15px] sm:px-4`}>
+          <Link to="/login" className={`${pillGhost} h-10 whitespace-nowrap border-transparent px-3 text-[15px] sm:px-4`}>
             Sign in
           </Link>
-          <Link to="/studio" className={`${pillPrimary} hidden h-10 px-4 text-[15px] sm:inline-flex`}>
+          <Link to="/studio" className={`${pillPrimary} h-10 whitespace-nowrap px-4 text-[15px] max-sm:hidden`}>
             Make an ad
           </Link>
         </nav>
@@ -87,24 +85,17 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
       {/* --- copy + prompt card --- */}
       <div className="mx-auto grid w-full max-w-[1240px] flex-1 items-center gap-10 px-5 pb-10 pt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-16">
         <div>
-          <p
-            className="inline-flex items-center gap-2 rounded-full border border-[#fd429c]/30 bg-[#421e32]/60 px-3 py-1 text-[12px] font-medium text-[#fd9fcb] backdrop-blur-md"
-            style={mono}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#fd429c]" />
-            brief → sheet → video
-          </p>
           <h1
-            className="mt-6 text-[54px] leading-[0.98] tracking-[-1.4px] text-[#f7f4ef] sm:text-[80px] sm:tracking-[-2px] lg:text-[96px] lg:tracking-[-2.88px]"
-            style={{ ...serif, textShadow: "0 2px 40px rgba(0,0,0,0.4)" }}
+            className="text-[56px] uppercase leading-[0.9] tracking-[-0.02em] text-foreground sm:text-[80px] lg:text-[96px]"
+            style={display}
           >
             Your character.
             <br />
             Your ad.
             <br />
-            <em className="italic text-[#fd9fcb]">One brief.</em>
+            One brief.
           </h1>
-          <p className="mt-6 max-w-[540px] text-[18px] leading-[28px] text-[#c2c2c1] sm:text-[20px] sm:leading-[30px]">
+          <p className="mt-6 max-w-[54ch] text-[18px] leading-[1.6] tracking-[0.005em] text-foreground/85 sm:text-[19px]">
             Stop juggling four AI tools. Write one brief, get the character sheet, the script and the
             Kling prompt, then render it right here. Same face in every frame.
           </p>
@@ -113,7 +104,7 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
               Make your first ad — free
               <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
             </Link>
-            <Link to="/login" className={`${pillGhost} h-14 px-8 text-[17px] backdrop-blur-md`}>
+            <Link to="/login" className={`${pillGhost} h-14 bg-background/60 px-8 text-[17px]`}>
               Sign in
             </Link>
           </div>
@@ -124,23 +115,23 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
 
       {/* --- now playing / coming up chip --- */}
       <div className="mx-auto w-full max-w-[1240px] px-5 pb-6 sm:pb-8">
-        <div className="max-w-[460px] rounded-[20px] border border-white/10 bg-black/40 px-4 py-3 backdrop-blur-[14px]">
-          <div className="flex items-center gap-2 text-[11px] font-medium uppercase leading-4 tracking-[0.1em] text-[#a3a3a3]" style={mono}>
+        <div className="max-w-[460px] rounded-lg border border-border bg-card px-4 py-3">
+          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-muted-foreground">
             <span className="relative flex h-2 w-2">
               {showVideo && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fd429c] opacity-60 motion-reduce:animate-none" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rec opacity-60 motion-reduce:animate-none" />
               )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#fd429c]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-rec" />
             </span>
             {hasVideo ? "Now playing" : "Coming up"}
           </div>
           {hasVideo ? (
             <>
-              <p className="mt-1.5 text-[15px] font-medium leading-6 text-[#f7f4ef]">{ad?.title || "Untitled ad"}</p>
-              {ad?.caption && <p className="mt-0.5 line-clamp-2 text-[14px] leading-5 text-[#c2c2c1]">{ad.caption}</p>}
+              <p className="mt-1.5 text-[15px] font-medium leading-6 text-foreground">{ad?.title || "Untitled ad"}</p>
+              {ad?.caption && <p className="mt-0.5 line-clamp-2 text-[15px] leading-[1.5] text-muted-foreground">{ad.caption}</p>}
             </>
           ) : (
-            <p className="mt-1.5 text-[14px] leading-5 text-[#f7f4ef]">{COMING_UP}</p>
+            <p className="mt-1.5 text-[15px] leading-[1.5] text-foreground">{COMING_UP}</p>
           )}
         </div>
       </div>

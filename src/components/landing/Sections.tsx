@@ -15,24 +15,23 @@ import {
   ServerCog,
   ShieldOff,
 } from "lucide-react";
-import { Aura } from "./Aura";
 import { Wordmark } from "./Hero";
-import { mono, pillPrimary, serif } from "./styles";
+import { display, mono, pillPrimary } from "./styles";
 import type { FeaturedAd } from "./useFeaturedAd";
 
 function SectionHead({ eyebrow, title, lead }: { eyebrow: string; title: ReactNode; lead?: string }) {
   return (
     <div className="max-w-[760px]">
-      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#fd429c]" style={mono}>
+      <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
         {eyebrow}
       </p>
       <h2
-        className="mt-4 text-[42px] leading-[1.04] tracking-[-0.9px] text-[#f7f4ef] sm:text-[66px] sm:tracking-[-1.32px]"
-        style={serif}
+        className="mt-3 text-[44px] uppercase leading-[0.95] tracking-[-0.015em] text-foreground sm:text-[64px]"
+        style={display}
       >
         {title}
       </h2>
-      {lead && <p className="mt-5 max-w-[600px] text-[18px] leading-7 text-[#c2c2c1]">{lead}</p>}
+      {lead && <p className="mt-5 max-w-[60ch] text-[18px] leading-[1.6] text-muted-foreground">{lead}</p>}
     </div>
   );
 }
@@ -41,12 +40,12 @@ function StepLabel({ n, title, body }: { n: string; title: string; body: string 
   return (
     <div className="mt-5">
       <div className="flex items-baseline gap-3">
-        <span className="text-[13px] text-[#fd429c]" style={mono}>
+        <span className="text-[14px] font-semibold tabular-nums text-muted-foreground">
           {n}
         </span>
-        <h3 className="text-[20px] font-medium leading-6 tracking-[-0.2px] text-[#f7f4ef]">{title}</h3>
+        <h3 className="text-[22px] uppercase leading-6 text-foreground">{title}</h3>
       </div>
-      <p className="mt-2 text-[15px] leading-6 text-[#a3a3a3]">{body}</p>
+      <p className="mt-2 text-[16px] leading-[1.55] text-muted-foreground">{body}</p>
     </div>
   );
 }
@@ -54,10 +53,10 @@ function StepLabel({ n, title, body }: { n: string; title: string; body: string 
 function MockField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.1em] text-[#a3a3a3]" style={mono}>
+      <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
         {label}
       </div>
-      <div className="mt-1 rounded-[12px] border border-white/10 bg-white/[0.04] px-3 py-2 text-[13px] leading-5 text-[#f7f4ef]">
+      <div className="mt-1 rounded-md border border-border bg-background px-3 py-2 text-[13px] leading-5 text-foreground">
         {value}
       </div>
     </div>
@@ -73,7 +72,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
           eyebrow="How it works"
           title={
             <>
-              Brief <span className="text-[#fd429c]">→</span> Sheet <span className="text-[#fd429c]">→</span> Video
+              Brief <span className="text-muted-foreground">→</span> Sheet <span className="text-muted-foreground">→</span> Video
             </>
           }
           lead="One brief in. A character that stays on model and a finished take out. No tab juggling."
@@ -82,7 +81,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
         <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-5">
           {/* 1. brief form mock */}
           <div>
-            <div className="flex aspect-[4/3] flex-col justify-between gap-3 rounded-[24px] bg-[#252529] p-5">
+            <div className="flex aspect-[4/3] flex-col justify-between gap-3 rounded-xl border border-border bg-card p-5">
               <div className="grid grid-cols-2 gap-3">
                 <MockField label="Product" value="Supabase" />
                 <MockField label="Format" value="16:9 · 5 s" />
@@ -90,13 +89,13 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
               <MockField label="Character" value="Vexa, android dev" />
               <MockField label="The joke" value="Losing a hackathon until it clicks" />
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-[12px] text-[#a3a3a3]">
-                  <span className="relative h-4 w-7 rounded-full bg-[#fd429c]">
-                    <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full bg-white" />
+                <span className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                  <span className="relative h-4 w-7 rounded-full bg-muted-foreground/60">
+                    <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full bg-foreground" />
                   </span>
                   No dialogue
                 </span>
-                <span className="rounded-full bg-[#f7f4ef] px-3 py-1 text-[12px] font-medium text-[#101012]">
+                <span className="rounded-md bg-rec px-3 py-1 text-[12px] font-semibold text-rec-foreground">
                   Write prompts
                 </span>
               </div>
@@ -106,7 +105,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
 
           {/* 2. character sheet */}
           <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-white/10 bg-[#252529]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-secondary">
               <img
                 src="/showcase/vexa-sheet.webp" decoding="async"
                 alt="Character sheet for Vexa: front, side and back views plus four facial expressions."
@@ -114,8 +113,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
                 className="h-full w-full object-cover"
               />
               <span
-                className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-[#f7f4ef] backdrop-blur-md"
-                style={mono}
+                className="absolute left-3 top-3 rounded-md bg-background px-2.5 py-1 text-[12px] font-medium text-foreground"
               >
                 sheet · vexa
               </span>
@@ -129,7 +127,7 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
 
           {/* 3. video */}
           <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-white/10 bg-black">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-black">
               {ad?.videoUrl ? (
                 <video
                   src={ad.videoUrl}
@@ -150,19 +148,19 @@ export function Showcase({ ad }: { ad: FeaturedAd | null }) {
                   />
                   <div className="ud-scanlines absolute inset-0" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f7f4ef]/90 text-[#101012]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background">
                       <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
                     </span>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
-                    <div className="h-full w-2/5 bg-[#fd429c]" />
+                    <div className="h-full w-2/5 bg-rec" />
                   </div>
                 </>
               )}
               <span
-                className="absolute left-3 top-3 rounded-full bg-[#421e32]/85 px-2.5 py-1 text-[11px] text-[#fd9fcb] backdrop-blur-md"
-                style={mono}
+                className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-background px-2.5 py-1 text-[12px] font-medium text-foreground"
               >
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-rec" />
                 Rendered with Kling
               </span>
             </div>
@@ -188,12 +186,6 @@ const guards = [
 export function Guards() {
   return (
     <section className="relative isolate overflow-hidden px-5 py-[120px]">
-      <Aura intensity={0.28} className="-z-10" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{ background: "linear-gradient(180deg, #101012 0%, rgba(16,16,18,0.4) 50%, #101012 100%)" }}
-      />
       <div className="mx-auto max-w-[1240px]">
         <SectionHead
           eyebrow="Guards built in"
@@ -204,11 +196,11 @@ export function Guards() {
           {guards.map(({ icon: Icon, title, body }) => (
             <article
               key={title}
-              className="rounded-[24px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-[14px]"
+              className="rounded-xl border border-border bg-card p-6"
             >
-              <Icon className="h-6 w-6 text-[#fd429c]" strokeWidth={1.5} />
-              <h3 className="mt-8 text-[18px] font-medium leading-7 text-[#f7f4ef]">{title}</h3>
-              <p className="mt-1 text-[15px] leading-6 text-[#a3a3a3]">{body}</p>
+              <Icon className="h-6 w-6 text-foreground" strokeWidth={1.5} />
+              <h3 className="mt-8 text-[20px] uppercase leading-7 text-foreground">{title}</h3>
+              <p className="mt-1 text-[16px] leading-[1.55] text-muted-foreground">{body}</p>
             </article>
           ))}
         </div>
@@ -228,34 +220,30 @@ export function BringYourKeys() {
             lead="Paste your Kling and ElevenLabs keys once. They live server-side, behind Edge Functions. The browser never sees them again."
           />
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-white/10 bg-[#19191b] p-6">
-              <ServerCog className="h-6 w-6 text-[#f7f4ef]" strokeWidth={1.5} />
-              <h3 className="mt-8 text-[18px] font-medium leading-7 text-[#f7f4ef]">Server-side only</h3>
-              <p className="mt-1 text-[15px] leading-6 text-[#a3a3a3]">
+            <div className="rounded-xl border border-border bg-card p-6">
+              <ServerCog className="h-6 w-6 text-foreground" strokeWidth={1.5} />
+              <h3 className="mt-8 text-[20px] uppercase leading-7 text-foreground">Server-side only</h3>
+              <p className="mt-1 text-[16px] leading-[1.55] text-muted-foreground">
                 Stored encrypted. You only ever see the last four characters.
               </p>
               <div
-                className="mt-5 flex items-center justify-between rounded-[12px] border border-white/10 bg-black/30 px-3 py-2 text-[12px] text-[#c2c2c1]"
+                className="mt-5 flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-[13px] text-muted-foreground"
                 style={mono}
               >
                 <span>kling_key</span>
-                <span className="text-[#f7f4ef]">••••••••3f9a</span>
+                <span className="text-foreground">••••••••3f9a</span>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded-[24px] border border-[#fd429c]/30 bg-[#171116] p-6">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-[60px]"
-                style={{ background: "radial-gradient(closest-side, rgba(253,66,156,0.55), transparent)" }}
-              />
-              <Gift className="relative h-6 w-6 text-[#fd429c]" strokeWidth={1.5} />
-              <h3 className="relative mt-8 text-[18px] font-medium leading-7 text-[#f7f4ef]">First video free</h3>
-              <p className="relative mt-1 text-[15px] leading-6 text-[#a3a3a3]">
+            <div className="relative overflow-hidden rounded-xl border border-border bg-card p-6">
+              <Gift className="relative h-6 w-6 text-foreground" strokeWidth={1.5} />
+              <h3 className="relative mt-8 text-[20px] uppercase leading-7 text-foreground">First video free</h3>
+              <p className="relative mt-1 text-[16px] leading-[1.55] text-muted-foreground">
                 No key yet? Render your first take on us, then bring your own.
               </p>
               <span
-                className="relative mt-5 inline-flex rounded-[6px] bg-[#421e32] px-2 py-0.5 text-[12px] font-medium text-[#fd429c]"
+                className="relative mt-5 inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-2 py-0.5 text-[13px] font-medium text-foreground"
               >
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-rec" />
                 1 free render
               </span>
             </div>
@@ -280,29 +268,27 @@ export function BuiltOnSupabase() {
       <div className="mx-auto max-w-[1240px]">
         <div className="grid gap-12 lg:grid-cols-[1fr_640px] lg:gap-16">
           <SectionHead eyebrow="Built on Supabase" title="One backend, five jobs." />
-          <ul className="divide-y divide-[#28282a] border-y border-[#28282a]">
+          <ul className="divide-y divide-border border-y border-border">
             {stack.map(({ icon: Icon, title, body }) => (
               <li key={title} className="flex items-start gap-4 py-6">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#333335] text-[#f7f4ef]">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border text-foreground">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
                 </span>
                 <div>
-                  <h3 className="text-[20px] leading-[23px] tracking-[-0.2px] text-[#f7f4ef]">{title}</h3>
-                  <p className="mt-1.5 text-[16px] leading-6 text-[#a3a3a3]">{body}</p>
+                  <h3 className="text-[22px] uppercase leading-6 text-foreground">{title}</h3>
+                  <p className="mt-1.5 text-[16px] leading-6 text-muted-foreground">{body}</p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative isolate mt-[120px] flex flex-col items-center overflow-hidden rounded-[36px] border border-white/10 px-6 py-20 text-center">
-          <Aura intensity={0.55} className="-z-10" />
-          <div aria-hidden className="ud-scanlines pointer-events-none absolute inset-0 -z-10" />
+        <div className="relative isolate mt-[120px] flex flex-col items-center overflow-hidden rounded-2xl border border-border bg-card px-6 py-20 text-center">
           <h2
-            className="max-w-[820px] text-[42px] leading-[1.04] tracking-[-0.9px] text-[#f7f4ef] sm:text-[66px] sm:tracking-[-1.32px]"
-            style={serif}
+            className="max-w-[820px] text-[44px] uppercase leading-[0.95] tracking-[-0.015em] text-foreground sm:text-[72px]"
+            style={display}
           >
-            Slightly unstable. <em className="italic">Very on model.</em>
+            Slightly unstable. Very on model.
           </h2>
           <Link to="/studio" className={`${pillPrimary} mt-8 h-14 px-8 text-[17px]`}>
             Make your first ad — free
@@ -317,9 +303,9 @@ export function BuiltOnSupabase() {
 export function Footer() {
   return (
     <footer className="px-5 pb-[15px]">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-2 border-t border-[#333335] py-6 text-[12px] leading-[18px] text-[#c2c2c1] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-2 border-t border-border py-6 text-[13px] leading-[18px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Wordmark size="sm" />
-        <span style={mono}>Supabase Builder Day · San Salvador · Dec 10, 2026</span>
+        <span>Supabase Builder Day · San Salvador · Dec 10, 2026</span>
       </div>
     </footer>
   );
