@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { Aura } from "./Aura";
 import { GlitchText } from "./LandingStyles";
 import { PromptCard } from "./PromptCard";
 import { display, pillGhost, pillPrimary } from "./styles";
@@ -58,13 +59,14 @@ export function Hero({ ad }: { ad: FeaturedAd | null }) {
           }`}
         />
       )}
+      <Aura animated={!showVideo} intensity={showVideo ? 0.3 : 0.7} className="-z-20 mix-blend-screen" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background: showVideo
-            ? "linear-gradient(180deg, oklch(0.16 0.006 60 / 0.7) 0%, oklch(0.16 0.006 60 / 0.3) 35%, oklch(0.16 0.006 60 / 0.45) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.16 0.006 60 / 0.75) 0%, transparent 65%)"
-            : "linear-gradient(180deg, oklch(0.16 0.006 60 / 0.7) 0%, oklch(0.16 0.006 60 / 0.35) 35%, oklch(0.16 0.006 60 / 0.55) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.16 0.006 60 / 0.85) 0%, oklch(0.16 0.006 60 / 0.3) 70%)",
+            ? "linear-gradient(180deg, oklch(0.17 0.005 285 / 0.7) 0%, oklch(0.17 0.005 285 / 0.3) 35%, oklch(0.17 0.005 285 / 0.45) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.17 0.005 285 / 0.75) 0%, transparent 65%)"
+            : "linear-gradient(180deg, oklch(0.17 0.005 285 / 0.7) 0%, oklch(0.17 0.005 285 / 0.35) 35%, oklch(0.17 0.005 285 / 0.55) 70%, var(--canvas) 100%), linear-gradient(90deg, oklch(0.17 0.005 285 / 0.85) 0%, oklch(0.17 0.005 285 / 0.3) 70%)",
         }}
       />
       <div aria-hidden className="ud-scanlines pointer-events-none absolute inset-0 -z-10 opacity-50" />
