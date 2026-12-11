@@ -113,7 +113,7 @@ export function Community() {
               Every ad here was briefed, prompted and rendered in Unstable Diffusion, then shared by its maker.
             </p>
           </div>
-          <Link to="/studio" className={pillPrimary}>
+          <Link to="/studio" className={`${pillPrimary} h-12 shrink-0 whitespace-nowrap px-6 text-[16px]`}>
             Make yours <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
